@@ -96,7 +96,7 @@ Zusammen: **Ein Vorsprung von Max-Pressure gegen eine auf die Nachfrage abgestim
 |---|---|
 | `.github/workflows/tests.yml` | CI: Push, Pull Request, wöchentlicher Canary |
 | `.gitignore` | venv, Caches, Streamlit-Secrets, Zwischenstände des Erzeugers |
-| `.streamlit/config.toml` | Streamlit-Einstellungen (Port 11316 lokal, keine Nutzungsstatistik) |
+| `.streamlit/config.toml` | Streamlit-Einstellungen (keine Nutzungsstatistik) |
 | `app.py` | Streamlit-App: vier Experimente, Absatz zu Websters Plan, Stabilitätssatz, Grenzen, 📐-Expander |
 | `modul_frisch.py` | Lädt geänderte Hilfsmodule nach einem Update der Streamlit Cloud neu |
 | `mxp_constants.py` | Reglerwerte, feste Annahmen, Farben, Presets |

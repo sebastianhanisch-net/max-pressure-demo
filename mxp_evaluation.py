@@ -93,16 +93,32 @@ def e2_rows(daten):
     return rows
 
 
+def marke_vergleich(grenzen, stufen, marke):
+    """Zählt je Netz, ob die Rechenmarke belegt über- oder unterschritten ist: (über: letzte stabile Stufe > Marke; unter: erste instabile Stufe < Marke; offen: sonst)."""
+    ueber = unter = offen = 0
+    for g in grenzen:
+        naechste = next((x for x in stufen if x > g + 1e-9), None)
+        if g > marke:
+            ueber += 1
+        elif naechste is not None and naechste < marke:
+            unter += 1
+        else:
+            offen += 1
+    return ueber, unter, offen
+
+
 def verdict_e2(daten, gmin: int):
     recs = S.netze(daten)
     m, se, lims = S.limits(recs, f"mp{gmin}")
     mt, st, _ = S.limits(recs, "mp_t")
     mf, sf, _ = S.limits(recs, "ftt")
     marke = gmin / (gmin + LOST)
-    lage = "unter der Rechenmarke" if m < marke else "auf oder über der Rechenmarke"
+    ueber, unter, offen = marke_vergleich(lims, S.levels_of(daten), marke)
     stufen = ", ".join(str(int(round(x * 100))) for x in S.levels_of(daten))
     return "info", (f"Bei Mindestgrün g_min = {gmin} s liegt die Stabilitätsgrenze von Max-Pressure im Mittel bei {de(m, 3)} ± {de(se, 3)} (Netze: {len(recs)}, gemessene Stufen "
-                    f"{stufen} % der Nenn-Kapazität; „stabil“ bis zu dieser Stufe, ohne Lücke; ohne stabile Stufe gilt 0,45), {lage} g_min ÷ (g_min + l) = {de(marke, 3)} für einen Wechsel in jedem Takt. Zum Vergleich: je Stufe abgestimmtes "
+                    f"{stufen} % der Nenn-Kapazität; „stabil“ bis zu dieser Stufe, ohne Lücke; ohne stabile Stufe gilt 0,45). Die Rechenmarke für einen Wechsel in jedem Takt ist g_min ÷ (g_min + l) = {de(marke, 3)}; weil nur auf diesen Stufen "
+                    f"gemessen wird, zählt der Vergleich je Netz: {ueber} von {len(recs)} Netzen {'ist' if ueber == 1 else 'sind'} noch auf einer Stufe über der Marke stabil, {unter} schon auf einer Stufe darunter instabil, bei {offen} liegt die Marke zwischen der letzten stabilen "
+                    f"und der nächsten Stufe oder über der höchsten. Zum Vergleich: je Stufe abgestimmtes "
                     f"g_min {de(mt, 3)} ± {de(st, 3)}, abgestimmte Festzeit {de(mf, 3)} ± {de(sf, 3)} (Modell mit Wechselverlust l = {LOST} s, unbegrenztem Platz, erfundene Netze).")
 
 

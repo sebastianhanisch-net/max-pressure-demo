@@ -143,6 +143,13 @@ def test_rechenmarke_und_wechselrate(daten, recs):
     assert rows[10]["grenze"] < rows[10]["marke"] and rows[60]["grenze"] < rows[60]["marke"]                    # unter der Rechenmarke eines Wechsels in jedem Takt
 
 
+def test_rechenmarke_vergleich_je_netz_bei_10_s(daten, recs):
+    """README „3 von 24 Netzen noch auf einer Stufe über der Marke stabil, 2 schon darunter instabil, bei 19 liegt die Marke zwischen zwei Stufen“."""
+    _, _, grenzen = S.limits(recs, "mp10")
+    assert ev.marke_vergleich(grenzen, S.levels_of(daten), 10 / 13) == (3, 2, 19)
+    assert "3 von 24 Netzen sind noch auf einer Stufe über der Marke stabil, 2 schon" in ev.verdict_e2(daten, 10)[1]
+
+
 # ---------------------------------------------------------------------------------------------------- Experiment 3
 def test_wechselverlust_anteile(daten):
     tab = S.verlust_tabelle(daten, "mp")
@@ -165,6 +172,7 @@ def test_webster_ursache(daten):
     w = S.webster_ursache(daten)
     assert (w["n_netze"], w["n_instabil"]) == (24, 5)
     assert w["behoben"] == {"L16": 5, "C125": 5, "NR": 5, "G1": 0, "NR+L16": 5}
+    assert w["behoben_alle_stufen"] == {"L16": 4, "C125": 4, "NR": 5, "G1": 0, "NR+L16": 5}
     assert w["statisch"][(True, True)] == 5 and w["statisch"][(True, False)] == 17 and w["statisch"][(False, True)] == 0 and w["statisch"][(False, False)] == 74
 
 

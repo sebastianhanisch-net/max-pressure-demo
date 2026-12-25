@@ -103,10 +103,19 @@ def test_e2_nennt_stufen_grenze_und_rechenmarke():
     recs = [_main_rec("zufaellig", _waits((10, 20), (11, 22), (15, 30))) for _ in range(4)]
     kind, text = ev.verdict_e2(_daten(recs), 10)
     assert kind == "info" and "g_min = 10 s" in text and "bei 0,700 ± 0,000" in text                   # alle drei Stufen stabil: Grenze = 0,7
-    assert "50, 60, 70 % der Nenn-Kapazität" in text and "0,769" in text and "unter der Rechenmarke" in text   # 10 ÷ 13
+    assert "50, 60, 70 % der Nenn-Kapazität" in text and "0,769" in text                                     # 10 ÷ 13
+    assert "0 von 8 Netzen" not in text and "noch auf einer Stufe über der Marke stabil" in text
     recs2 = [_main_rec("zufaellig", _waits((10, 20), (11, 22), (15, 30)), stable=(False, False)) for _ in range(4)]
     text2 = ev.verdict_e2(_daten(recs2), 10)[1]
     assert "bei 0,450 ± 0,000" in text2
+
+
+def test_marke_vergleich_zaehlt_ueber_unter_und_nicht_entscheidbar():
+    stufen = [0.5, 0.6, 0.7, 0.75, 0.8]
+    # Marke 0,769: 0,8 liegt darüber; bei 0,45 und 0,7 ist die nächste Stufe (0,5 bzw. 0,75) instabil und kleiner; bei 0,75 liegt die Marke dazwischen.
+    assert ev.marke_vergleich([0.8, 0.45, 0.7, 0.75, 0.75], stufen, 10 / 13) == (1, 2, 2)
+    # Marke über der höchsten Stufe: nicht entscheidbar
+    assert ev.marke_vergleich([0.8], stufen, 0.9) == (0, 0, 1)
 
 
 def test_e2_zeilen_haben_die_rechenmarke_k_durch_k_plus_l():

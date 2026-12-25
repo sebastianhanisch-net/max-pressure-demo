@@ -122,8 +122,9 @@ def verlust_tabelle(daten, ctrl="mp"):
 # ------------------------------------------------------------------------------------------------------------------------------ Webster-Ursache
 def webster_ursache(daten, th=STABIL_SCHWELLE):
     """Netze, in denen Websters Plan bei einer Stufe ≤ 80 % instabil ist, und was davon die Änderungen beheben (gleiche Seeds).
-    Rückgabe: dict mit n_netze, n_instabil, behoben (Name → Zahl), statisch ({(statisch < 1, instabil): Zahl} über alle Netze und Stufen)."""
+    Rückgabe: dict mit n_netze, n_instabil, behoben (Name → Zahl, gemessen auf der ersten instabilen Stufe), behoben_alle_stufen (Name → Zahl, auf allen Stufen stabil), statisch ({(statisch < 1, instabil): Zahl} über alle Netze und Stufen)."""
     behoben = {k: 0 for k in daten["webster"][0]["varianten"] if k != "Original"}
+    alle_stufen = dict(behoben)
     n_inst = 0
     stat_tab = {(True, True): 0, (True, False): 0, (False, True): 0, (False, False): 0}
     for r in daten["webster"]:
@@ -136,7 +137,8 @@ def webster_ursache(daten, th=STABIL_SCHWELLE):
             n_inst += 1
             for k in behoben:
                 behoben[k] += int(ergebnis[k]["rel_slope"][first] <= th)
-    return dict(n_netze=len(daten["webster"]), n_instabil=n_inst, behoben=behoben, statisch=stat_tab)
+                alle_stufen[k] += int(all(v <= th for v in ergebnis[k]["rel_slope"]))
+    return dict(n_netze=len(daten["webster"]), n_instabil=n_inst, behoben=behoben, behoben_alle_stufen=alle_stufen, statisch=stat_tab)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ Rückstau

@@ -6,7 +6,7 @@ Das Gewicht wird nicht auf null begrenzt. Max-Queue (MQ, Arbeitsbezeichnung dies
 Warteschlangen, ohne Abnehmerterm. Alle g_min Sekunden wird die Phase mit dem größten Wert gewählt; Gleichstand: die laufende Phase behalten, sonst die
 mit der kleinsten Nummer. Ein Wechsel kostet l = 3 s Alles-Rot.
 
-Zusatzformen für das Experiment Rückstau (eigene Anpassungen an Bewegungswarteschlangen, Originale ungelesen):
+Zusatzformen für das Experiment Rückstau (eigene Anpassungen an Bewegungswarteschlangen, keine nachgebauten Originalformen):
  mqb: Max-Queue ohne die Bewegungen, deren Abnehmerstrecke voll ist (kein Platz mehr, Ausgänge zählen immer);
  mpn: Druck auf den Platz normiert: Q_m / (cap · s_m) minus Q_b / cap (s_m Abbiegeanteil);
  mpc: wie MP, aber das Gewicht jeder Bewegung auf mindestens 0 begrenzt."""

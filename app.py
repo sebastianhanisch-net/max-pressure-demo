@@ -199,10 +199,12 @@ beh = wu["behoben"]
 st.markdown(
     f"""
 Websters Zykluszeit (Mindestgrün 5 s, Verlustzeit L = 12 s in der Formel, Grünzeiten im Verhältnis der Last) ist in **{wu['n_instabil']} von {wu['n_netze']} Netzen** bei mindestens einer Stufe von 60 bis 80 % instabil.
-Dieselben Netze mit denselben Seeds und je **einer** Änderung: Formel mit L = 16 s: {beh['L16']} von {wu['n_instabil']} stabil; Zyklus ×1,25 bei L = 12 s: {beh['C125']} von {wu['n_instabil']};
+Dieselben Netze mit denselben Seeds und je **einer** Änderung, gezählt auf der jeweils **ersten instabilen Stufe**: Formel mit L = 16 s: {beh['L16']} von {wu['n_instabil']} stabil; Zyklus ×1,25 bei L = 12 s: {beh['C125']} von {wu['n_instabil']};
 Gutschrift ohne Verfall (kein Anlaufverlust der ganzzahligen Abfahrt): {beh['NR']} von {wu['n_instabil']}; beides (ohne Verfall und L = 16 s): {beh['NR+L16']} von {wu['n_instabil']}; Mindestgrün 1 s: {beh['G1']} von {wu['n_instabil']}.
 
-Das zeigt nur, dass der Plan in diesen Netzen **zu knapp** ist und dass ein längerer Zyklus oder das Streichen des Anlaufverlusts genügt; welcher Anteil auf die Rundung der Grünzeiten entfällt, ist nicht getrennt gemessen. Es ist **kein Befund
+Auf **allen** Stufen (60, 70, 75, 80 %) stabil sind ohne Verfall {wu['behoben_alle_stufen']['NR']} von {wu['n_instabil']} Netzen, mit L = 16 s {wu['behoben_alle_stufen']['L16']} und mit Zyklus ×1,25 {wu['behoben_alle_stufen']['C125']}: Ein längerer Zyklus kann eine andere Stufe instabil machen.
+
+Das zeigt nur, dass der Plan in diesen Netzen **zu knapp** ist; welcher Anteil auf die Rundung der Grünzeiten entfällt, ist nicht getrennt gemessen. Es ist **kein Befund
 über Websters Verfahren an echten Kreuzungen**, und „stabil“ im Sinn von 1 % des Zuflusses heißt nicht „der Plan reicht“. Eine einzelne Kreuzung mit Websters Formel behandelt die Demo webster-zykluszeit-demo.
 """
 )
@@ -212,8 +214,8 @@ st.markdown("---")
 st.subheader("🔬 Was der Stabilitätssatz zusagt und was nicht")
 st.markdown(
     """
-Der Satz von Varaiya über Max-Pressure (am Original zu prüfen; hier nach zwei Übersichtsarbeiten wiedergegeben) setzt voraus: Store-and-forward-Modell, **unbegrenzter Platz** auf den Strecken, eine Schlange je Bewegung ohne Länge,
-**bekannte feste Abbiegeanteile und Sättigungsflüsse**, unabhängige Ankünfte, und er sagt **beschränkte mittlere Warteschlangen** zu, solange die Nachfrage innerhalb dessen liegt, was die Kreuzungen bedienen können. **Nicht** zugesagt sind kurze
+Der Satz von Varaiya über Max-Pressure (hier nach seinem Arbeitspapier von 2009, Satz 2, und der Übersicht arXiv 2611.04029, die dafür die Zeitschriftenfassung von 2013 nennt) setzt voraus: Store-and-forward-Modell, **unbegrenzter Platz** auf den Strecken, eine Schlange je Bewegung ohne Länge,
+**bekannte Abbiegeanteile und mittlere Sättigungsflüsse**, unabhängige und je Zeitschritt **beschränkte** Zugänge (die Poisson-Ankünfte der Demo sind nicht beschränkt) und eine Steuerung, die jeden Zeitschritt ohne Wechselverlust neu wählt. Er sagt **beschränkte mittlere Warteschlangen** zu, solange die Nachfrage im Inneren dessen liegt, was irgendeine Steuerung bedienen kann. **Nicht** zugesagt sind kurze
 Wartezeiten, ein Platzverhalten bei endlichen Strecken, ein Wechselverlust und ein Mindestgrün (in der Literatur kommen sie in Folgearbeiten mit abgeänderten Aussagen vor). Dass bei g_min = 10 s und l = 3 s die gemessene Grenze unter der Nenn-Kapazität liegt, widerlegt den
 Satz nicht: Verlustzeit und Mindestgrün liegen außerhalb seiner Voraussetzungen.
 """
@@ -229,7 +231,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wo steht es |
 |---|---|---|
 | **Unbegrenzter Platz auf den Strecken** (Experimente 1 bis 3) | Mit endlichem Platz kann eine volle Strecke die davor blockieren; die Rückstau-Messreihe zeigt, was in den gemessenen Zellen geschieht | Experiment 4 |
-| **Wechselverlust l = 3 s, Mindestgrün, ganzzahlige Abfahrt** | Wechselverlust und Mindestgrün gehören nicht zu den Voraussetzungen des Satzes (nach zwei Übersichtsarbeiten); mit ihnen liegt die gemessene Stabilitätsgrenze deutlich tiefer als ohne Wechselverlust | Experimente 2 und 3 |
+| **Wechselverlust l = 3 s, Mindestgrün, ganzzahlige Abfahrt** | Wechselverlust und Mindestgrün gehören nicht zu den Voraussetzungen des Satzes (Varaiya 2009); bei 80 % Last und Mindestgrün 10 s sind mit 3 s Verlust 2 von 12 Netzen stabil, ohne Wechselverlust alle 12 | Experimente 2 und 3 |
 | **Abbiegeanteile fest und bekannt, Ankünfte Poisson** | Wechselnde Anteile, Fehlmessung der Schlangen und echte Spuren (FIFO, Blockieren anderer Bewegungen) sind nicht modelliert | nicht gemessen |
 | **Die Festzeit kennt die Nachfrage und ist abgestimmt** | Eine nicht abgestimmte oder veraltete Festzeit wäre ein schwächerer Gegner; hier ist es der stärkste, den das Raster hergibt | Experiment 1 |
 | **Erfundene Netze, 2 × 2 und 3 × 3, 24 Netze, 4 Mess-Seeds** | Aussagen gelten für diese Netzmengen und diese Raster, nicht für echte Straßen und nicht für größere Netze | Hinweise unter den Experimenten |
@@ -242,8 +244,8 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 **Annahmen.** Zeitschritt 1 s; Sättigungsfluss 0,5 Fz/s je Bewegung; Wechselverlust l = 3 s je Phasenwechsel; vier Phasen je Kreuzung; Poisson-Ankünfte an den Rändern, Abbiegeanteile fest je Netz; Fahrzeit auf den inneren Strecken 10, 12 oder 16 s;
 Horizont 7200 s, Einschwingzeit 1200 s; gemeinsame Zufallszahlen für alle Steuerungen (gepaarte Vergleiche); Zufalls-Seeds für Abstimmung und Bewertung getrennt.
 
-**Grenzen.** Nur erfundene Netze mit 2 × 2 und 3 × 3 Kreuzungen; „stabil“ ist eine eigene Operationalisierung (Steigung ≤ 1 % des Zuflusses); Max-Queue ist eine Arbeitsbezeichnung (Longest-Queue-First), für Netze ist keine Stabilitätszusage bekannt; die Rückstau-Formen
-(normiert, mit Blockierschutz, auf null begrenzt) sind eigene Anpassungen, die Originale von Gregoire u. a., Kouvelas u. a., Hao u. a. und anderen sind nicht nachgebaut; lernende Ampeln (Reinforcement Learning) werden nicht verglichen.
+**Grenzen.** Nur erfundene Netze mit 2 × 2 und 3 × 3 Kreuzungen; „stabil“ ist eine eigene Operationalisierung (Steigung ≤ 1 % des Zuflusses); Max-Queue ist eine Arbeitsbezeichnung (Longest-Queue-First); für eine einzelne Kreuzung mit gleichen Sättigungsflüssen fällt die Regel mit Max-Pressure zusammen (Varaiya 2009, Abschnitt 3.1), für Netze ist hier keine Zusage belegt; die Rückstau-Formen
+(normiert, mit Blockierschutz, auf null begrenzt) sind eigene Anpassungen, Originalformen aus der Literatur (etwa Gregoire u. a.) sind nicht nachgebaut; lernende Ampeln (Reinforcement Learning) werden nicht verglichen.
 
 **Bekannte Probleme und Unsicherheiten.** Die Abstimmung kann am Rand des Rasters enden (Anteile stehen in der README); nahe 100 % Last schwanken die Anteile stabiler Netze stark; die Live-Rechnung nutzt 4 + 4 Seeds und ist eine Stichprobe;
 nicht mit echtem Mausklick im Browser getestet (AppTest).
@@ -255,7 +257,7 @@ st.markdown("---")
 with st.expander("📐 Mathematische Formulierung"):
     st.markdown(
         r"""
-**Gegeben:** ein Raster von Kreuzungen, je Zufahrt $a$ drei Bewegungen $m=(a,k)$ mit Warteschlange $Q_m(t)$, Abbiegeanteile $p_k$, Ankünfte $\lambda_a$ an den Rändern, Phasen $\varphi \in \{0,1,2,3\}$.
+**Gegeben:** ein Raster von Kreuzungen, je Zufahrt $a$ drei Bewegungen $m=(a,k)$ mit Warteschlange $Q_m(t)$, Abbiegeanteile $p_k$, Ankünfte $\lambda_a$ an den Rändern, Zugänge $z_m(t)$, Phasen $\varphi \in \{0,1,2,3\}$.
 **Gesucht:** je Kreuzung und Zeit die Phase, so dass die Warteschlangen beschränkt bleiben und die Wartezeit kurz ist.
 
 | Symbol | Bedeutung |
@@ -263,7 +265,9 @@ with st.expander("📐 Mathematische Formulierung"):
 | $Q_m$ | Warteschlange der Bewegung $m$ (Fahrzeuge) |
 | $p_k$ | Abbiegeanteil (geradeaus, links, rechts) |
 | $b(m)$ | Abnehmerstrecke der Bewegung $m$ (nach dem Abbiegen) |
-| $P$, $l$, $L = P\,l$ | Phasenzahl, Wechselverlust je Phasenwechsel (3 s), Gesamtverlustzeit je Zyklus |
+| $n_\Phi$, $l$, $L = n_\Phi\,l$ | Phasenzahl (4), Wechselverlust je Phasenwechsel (3 s), Gesamtverlustzeit je Zyklus |
+| $z_m(t)$ | Zugänge zur Schlange $m$ im Zeitschritt $t$ (von außen oder vom Ende der Strecke) |
+| $P_\varphi$ | Druck (Wert) der Phase $\varphi$ |
 | $g_{\min}$ | Mindestgrün (s) |
 | $S$ | Sättigungsfluss je Bewegung, 0,5 Fz/s |
 | $y_\varphi$, $Y$ | kritisches Verhältnis einer Phase und Summe über die Phasen |
@@ -275,9 +279,9 @@ $$w_m = Q_m - \sum_{k} p_k\, Q_{b(m),k}, \qquad P_\varphi = \sum_{m \in \varphi}
 
 Max-Queue lässt den Abnehmerterm weg: $w_m = Q_m$. Alle $g_{\min}$ Sekunden wird die Phase $\varphi^\star = \arg\max_\varphi P_\varphi$ geschaltet (Gleichstand: laufende Phase behalten); ein Wechsel kostet $l$ Sekunden Alles-Rot.
 
-**Abfahrt und Bilanz.** In jeder Grünsekunde wächst die Gutschrift der Bewegung um $S$, bei Rot geht sie auf 0 zurück; es fahren $\lfloor c_m \rfloor$ Fahrzeuge ab (höchstens $Q_m$, bei Platzgrenze höchstens der freie Platz der Folgestrecke):
+**Abfahrt und Bilanz.** In jeder Grünsekunde wächst die Gutschrift der Bewegung um $S$ (höchstens auf 1,5), jede Abfahrt verbraucht 1, bei Rot geht sie auf 0 zurück; es fahren $\lfloor c_m \rfloor$ Fahrzeuge ab (höchstens die Schlange samt den Zugängen dieses Schritts, bei Platzgrenze höchstens der freie Platz der Folgestrecke):
 
-$$Q_m(t+1) = Q_m(t) + a_m(t) - s_m(t), \qquad s_m(t) = \min\bigl(\lfloor c_m(t) \rfloor,\; Q_m(t),\; \text{Platz}\bigr).$$
+$$Q_m(t+1) = Q_m(t) + z_m(t) - s_m(t), \qquad s_m(t) = \min\bigl(\lfloor c_m(t) \rfloor,\; Q_m(t) + z_m(t),\; \text{Platz}\bigr).$$
 
 **Wartezeit je Fahrzeug** (Little-Gesetz, Summe über alle Strecken, ohne Fahrzeit):
 
@@ -289,8 +293,8 @@ der Kapazität übrig. **Websters Zykluszeit** (Näherung für die Festzeit): $C
 
 **Stabil** (eigene Operationalisierung): Steigung der Gesamtwarteschlange $\le 0{,}01\,\lambda_{\text{ges}}$.
 
-**Literatur** (nur über Übersichtsarbeiten gelesen, vor Veröffentlichung am Original zu prüfen): P. Varaiya, „Max pressure control of a network of signalized intersections“, Transportation Research Part C 36 (2013), 177–195 (selbst nicht gelesen);
-Gregoire u. a., „Capacity-aware backpressure traffic signal control“, arXiv 1309.6484; Übersichtsarbeiten arXiv 2611.04029 und arXiv 2202.03290.
+**Literatur:** P. Varaiya, „A universal feedback control policy for arbitrary networks of signalized intersections“, Arbeitspapier vom 10. September 2009 (Autorenseite);
+J. Gregoire u. a., „Capacity-aware back-pressure traffic signal control“, arXiv 1309.6484; A. Al Asif u. a., Übersichtsarbeit zu Max-Pressure, arXiv 2611.04029.
         """
     )
 

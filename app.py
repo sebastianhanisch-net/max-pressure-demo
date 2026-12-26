@@ -47,6 +47,17 @@ Alle Netze sind **erfunden**; das ist ein Rechenmodell mit Wechselverlust und Po
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/max-pressure-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine Ampel kann nach festen Zeiten schalten oder auf die wartenden Autos schauen. Die Regel **längste Schlange zuerst** (Max-Queue) gibt dort Grün, wo die meisten warten. Die **Druckregel** (Max-Pressure) zieht davon ab, was hinter der Kreuzung schon steht, damit niemand in eine volle Straße fährt. Die Demo lässt beide in kleinen erfundenen Netzen gegen feste Zeiten antreten, die auf die bekannte Nachfrage eingestellt sind. Jeder Wechsel kostet eine kurze Zeit, in der alle Signale der Kreuzung rot sind. Für die Druckregel gibt es einen Beweis, dass die Schlangen nicht immer weiter wachsen, wenn der Verkehr überhaupt zu bewältigen ist, aber nur unter Voraussetzungen, die diese Kosten ausschließen. Über kurze Wartezeiten sagt er nichts.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/max-pressure-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Steuerung nach Schlangenlänge", expanded=True):
     st.markdown(
         """
@@ -255,6 +266,26 @@ nicht mit echtem Mausklick im Browser getestet (AppTest).
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/max-pressure-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Raster von Kreuzungen, die Zugänge an den Rändern und die Abbiegeanteile; gesucht ist je Kreuzung und Zeit die Phase, die grün wird.
+
+| Symbol | Bedeutung |
+|---|---|
+| $Q_m$ | Zahl der wartenden Fahrzeuge der Bewegung $m$ (eine Zufahrt, eine Fahrtrichtung) |
+| $p_k$ | Anteil der Fahrzeuge, die geradeaus, links oder rechts fahren |
+| $b(m)$ | Strecke, auf die die Bewegung $m$ führt |
+| $w_m$, $P_\varphi$ | Gewicht der Bewegung und Druck der Phase $\varphi$ |
+| $a_m(t)$, $s_m(t)$, $c_m(t)$ | Zugänge, Abfahrten und angesammelte Abfahrtsgutschrift im Zeitschritt $t$ |
+| $\lambda_{\text{ges}}$, $\bar W$ | Zufluss ins ganze Netz und Wartezeit je Fahrzeug |
+| $g_{\min}$, $l$, $L$ | Mindestgrün, Verlustzeit je Wechsel und Verlustzeit je Umlauf über alle Phasen |
+| $y_\varphi$, $Y$, $C_0$ | Auslastung einer Phase, Summe über die Phasen und Zykluszeit nach Webster |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/max-pressure-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** ein Raster von Kreuzungen, je Zufahrt $a$ drei Bewegungen $m=(a,k)$ mit Warteschlange $Q_m(t)$, Abbiegeanteile $p_k$, Ankünfte $\lambda_a$ an den Rändern, Zugänge $z_m(t)$, Phasen $\varphi \in \{0,1,2,3\}$.
